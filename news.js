@@ -18,12 +18,21 @@ async function getNews() {
 
         const data = await response.json();
 
+        if (data.status === "error") {
+            throw new Error(data.message || "API returned an error");
+        }
+
+        if (!data.articles || data.articles.length === 0) {
+            console.log("⚠️ No articles found for the selected category/country.");
+            return;
+        }
+
         console.log("\n📰 TOP TECHNOLOGY NEWS\n");
 
         data.articles.slice(0, 5).forEach((article, index) => {
             console.log(`🟢 ${index + 1}. ${article.title}`);
             console.log(`   Source: ${article.source.name}`);
-            console.log(`   Description: ${article.description}\n`);
+            console.log(`   Description: ${article.description || "No description available"}\n`);
         });
 
     } catch (error) {
